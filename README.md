@@ -82,65 +82,9 @@ Data flows one way through the crates:
 
 ## How to contribute
 
-### 1. Set up once
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the development setup, the branch and commit conventions, the labels and the pull request process.
 
-```sh
-sh .githooks/setup-hooks.sh     # Windows: .githooks/setup-hooks.ps1
-```
-
-The hooks check formatting, compilation and clippy before each commit, and the commit message format after it.
-
-### 2. Pick or open an issue
-
-Use the templates in [`.github/ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE). Every change should be linked to an issue.
-
-### 3. Branch from `dev/trunk`
-
-`dev/trunk` is the integration branch; `main` only receives work from it.
-
-| Kind of change | Branch name | Example |
-|---|---|---|
-| Feature | `feat/<area>/<topic>` | `feat/style/arena` |
-| Bug fix | `fix/<area>/<topic>` | `fix/event/resize` |
-| Documentation | `docs/<topic>` | `docs/readme` |
-
-### 4. Write the change
-
-- Keep it small: one pull request does one thing.
-- Put tests in `crates/<crate>/tests/*.rs` and test the public API.
-- Avoid `unwrap`, `expect` and `panic!` in library code: return errors instead.
-- Doc comments explain what the signature does not already say.
-
-### 5. Check before you push
-
-These are the same checks CI runs:
-
-```sh
-cargo +nightly fmt --all -- --check
-cargo clippy --workspace --all-targets --all-features -- -D warnings
-cargo test --workspace --all-features
-```
-
-### 6. Commit with the repo's message format
-
-```text
-<scope>: <imperative lowercase subject>
-```
-
-For example: `style: add cell geometry and the border box model`.
-
-- The scope is the crate or area, in lowercase.
-- The header is 72 characters at most and ends with a letter or a digit.
-- The first word is imperative: `add`, not `added`, `adds` or `adding`.
-- An optional body explains *why*, wrapped near 76 columns.
-- A public API break gets a `BREAKING CHANGE:` footer.
-
-### 7. Open a pull request
-
-- Fill in the [pull request template](.github/pull_request_template.md).
-- Link the issue with `Closes #N`, or `Part of #N` when several pull requests land one story.
-- Keep the title equal to the commit header it will be squashed into.
-- For work that builds on an open pull request, **stack** it: target that pull request's branch instead of `dev/trunk`, and retarget it once the lower one is merged.
+Everyone taking part in the project follows the [TermOxide code of conduct](https://github.com/TermOxide/.github/blob/main/CODE_OF_CONDUCT.md).
 
 ## License
 
