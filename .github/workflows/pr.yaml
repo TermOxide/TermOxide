@@ -324,7 +324,7 @@ jobs:
 
       - name: Upload cargo-llvm-cov results to Codecov
         if: steps.llvm-cov.outcome == 'success'
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage/llvm-cov.info,./coverage/llvm-cov-fixtures.info
