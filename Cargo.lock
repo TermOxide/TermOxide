@@ -2367,7 +2367,7 @@ dependencies = [
 
 [[package]]
 name = "termoxide"
-version = "1.0.0-alpha"
+version = "0.1.0"
 dependencies = [
  "any_spawner",
  "backtrace",
@@ -2470,7 +2470,7 @@ dependencies = [
 
 [[package]]
 name = "termoxide_macros"
-version = "1.0.0-alpha"
+version = "0.1.0"
 dependencies = [
  "proc-macro2",
  "quote",
