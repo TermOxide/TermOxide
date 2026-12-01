@@ -6,6 +6,9 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 
+[package.metadata.workspaces]
+independent = true
+
 [lib]
 proc-macro = true
 
@@ -16,6 +19,3 @@ syn = { version = "2", features = ["full"] }
 
 [lints]
 workspace = true
-
-[package.metadata.workspaces]
-independent = true

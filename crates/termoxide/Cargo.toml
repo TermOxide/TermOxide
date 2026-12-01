@@ -21,6 +21,9 @@ copyright = "Copyright (c) 2026 TermOxide"
 category = "Developer Tool"
 long_description = "TermOxide is a framework for building terminal user interfaces (TUIs) in Rust. It provides a set of tools and components to create interactive and visually appealing TUIs, making it easier for developers to build command-line applications with rich user interfaces."
 
+[package.metadata.workspaces]
+independent = true
+
 [dependencies]
 termoxide_macros = { version = "1.0.0-alpha", path = "../termoxide_macros" }
 termoxide_layout = { version = "0.1.0", path = "../termoxide_layout" }
@@ -61,6 +64,3 @@ test-util = ["terminal"]
 
 [lints]
 workspace = true
-
-[package.metadata.workspaces]
-independent = true

@@ -6,6 +6,9 @@ license.workspace = true
 repository.workspace = true
 publish = false
 
+[package.metadata.workspaces]
+independent = true
+
 [dependencies]
 guppy = "0.17"
 anyhow = "1"

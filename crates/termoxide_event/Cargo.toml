@@ -6,6 +6,9 @@ license.workspace = true
 repository.workspace = true
 description = "Event system for TermOxide"
 
+[package.metadata.workspaces]
+independent = true
+
 [dependencies]
 crossterm = { version = "0.27", optional = true }
 serde = { version = "1", features = ["derive"], optional = true }
@@ -25,6 +28,3 @@ serial_test = "3"
 
 [lints]
 workspace = true
-
-[package.metadata.workspaces]
-independent = true

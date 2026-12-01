@@ -6,6 +6,9 @@ license.workspace = true
 repository.workspace = true
 description = "Reactive primitives for TermOxide — Signal system"
 
+[package.metadata.workspaces]
+independent = true
+
 [dependencies]
 # Fine-grained reactive graph (Leptos ecosystem)
 reactive_graph = { version = "0.2", features = ["effects"] }
@@ -26,6 +29,3 @@ postcard = { version = "1", features = ["use-std"] }
 
 [lints]
 workspace = true
-
-[package.metadata.workspaces]
-independent = true
