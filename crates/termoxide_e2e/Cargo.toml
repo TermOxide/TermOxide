@@ -7,6 +7,9 @@ repository.workspace = true
 description = "End-to-end tests driving a TermOxide application through a real pseudo-terminal"
 publish = false
 
+[package.metadata.workspaces]
+independent = true
+
 [[bin]]
 name = "probe"
 path = "src/bin/probe.rs"
