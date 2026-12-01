@@ -1,7 +1,7 @@
 [package]
 name = "termoxide"
 description = "Framework for TUI applications in Rust"
-version = "1.0.0-alpha"
+version = "0.1.0"
 
 keywords = ["tui", "terminal", "ui", "rust", "framework"]
 categories = ["development-tools", "rendering::engine"]
@@ -16,7 +16,7 @@ repository.workspace = true
 name = "termoxide"
 identifier = "com.termoxide.termoxide"
 icon = ["assets/icon.png"]
-version = "1.0.0-alpha"
+version = "0.1.0"
 copyright = "Copyright (c) 2026 TermOxide"
 category = "Developer Tool"
 long_description = "TermOxide is a framework for building terminal user interfaces (TUIs) in Rust. It provides a set of tools and components to create interactive and visually appealing TUIs, making it easier for developers to build command-line applications with rich user interfaces."
@@ -25,7 +25,7 @@ long_description = "TermOxide is a framework for building terminal user interfac
 independent = true
 
 [dependencies]
-termoxide_macros = { version = "1.0.0-alpha", path = "../termoxide_macros" }
+termoxide_macros = { version = "0.1.0", path = "../termoxide_macros" }
 termoxide_layout = { version = "0.1.0", path = "../termoxide_layout" }
 termoxide_event = { version = "0.1.0", path = "../termoxide_event", default-features = false }
 termoxide_reactive = { version = "0.1.0", path = "../termoxide_reactive" }
