@@ -1,0 +1,48 @@
+# Tells TermOxide/Landing-Page that the framework changed, so its Page upkeep
+# workflow reads the framework again and brings termoxide.dev up to date. The
+# signal carries no data. How it works, and how to renew the token:
+# docs/page-upkeep.md in TermOxide/Landing-Page, sections 3, 10 and 11. That
+# repository is private: only members of the TermOxide organisation can read it.
+name: Notify the landing page
+
+on:
+  push:
+    branches: [dev/trunk]
+  # Runs this file as it is on dev/trunk, so a stacked pull request or one
+  # with a merge conflict still sends the signal. Safe only because no step
+  # checks out or runs the pull request's code: keep it so.
+  pull_request_target:
+    # edited: a new title can move a pull request to another feature.
+    types: [opened, closed, reopened, edited]
+  # A release reaches crates.io after the push that bumps the version. The
+  # bumper calls the publish workflow, so both names are listed. Renaming
+  # either workflow silently stops this trigger.
+  workflow_run:
+    workflows: [Publish crates to crates.io, Bump workspace crate versions]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  notify:
+    # Pull requests from forks send nothing: anyone can open one, and each
+    # signal starts a run billed to the private landing repository. The
+    # Monday run of Page upkeep catches them up. A failed release changes
+    # nothing on crates.io, so it sends nothing either.
+    if: >-
+      github.event_name == 'push'
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      || (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      LANDING_DISPATCH_TOKEN: ${{ secrets.LANDING_DISPATCH_TOKEN }}
+    steps:
+      - name: Skip without the token
+        if: ${{ env.LANDING_DISPATCH_TOKEN == '' }}
+        run: echo "::notice::The secret LANDING_DISPATCH_TOKEN is missing, so no signal was sent."
+
+      - name: Send the signal
+        if: ${{ env.LANDING_DISPATCH_TOKEN != '' }}
+        env:
+          GH_TOKEN: ${{ env.LANDING_DISPATCH_TOKEN }}
+        run: gh api --method POST repos/TermOxide/Landing-Page/dispatches -f event_type=framework-changed
