@@ -14,12 +14,19 @@ on:
   pull_request_target:
     # edited: a new title can move a pull request to another feature.
     types: [opened, closed, reopened, edited]
-  # A release reaches crates.io after the push that bumps the version. The
-  # bumper calls the publish workflow, so both names are listed. Renaming
-  # either workflow silently stops this trigger.
+  # A release reaches crates.io after the push that bumps the version. Each
+  # release fires one of these names only: the bumper runs the publish
+  # workflow inside its own run, and a publish started by hand runs under
+  # its own name. Renaming either workflow silently stops this trigger.
   workflow_run:
     workflows: [Publish crates to crates.io, Bump workspace crate versions]
     types: [completed]
+
+# One signal at a time: each run waits behind the previous ones.
+concurrency:
+  group: notify-landing
+  cancel-in-progress: false
+  queue: max
 
 permissions: {}
 
