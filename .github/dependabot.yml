@@ -19,6 +19,7 @@ updates:
       interval: "monthly"
     assignees:
       - "Ciznia"
+      - "Sigmanificient"
     labels:
       - "1.type: dependencies"
     commit-message:
