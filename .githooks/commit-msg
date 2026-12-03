@@ -10,16 +10,6 @@ GOLD_BOLD="\033[1;33m"
 WHITE_BOLD="\033[1;37m"
 RESET="\033[0m"
 
-# Get the current branch name
-branch="$(git branch --show-current)"
-
-# Bypass if dev/
-case "$branch" in
-  dev/*)
-    exit 0
-    ;;
-esac
-
 printf "${BLUE_BOLD}Running commit-msg checks...${RESET}\n"
 
 msg_file="$1"
